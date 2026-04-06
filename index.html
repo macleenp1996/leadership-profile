@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Quiet Leaders Aren't the Ones Who Need to Change</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* PREVIEW STYLES — these won't carry to Substack, but show how the post looks */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #f9f6f0;
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.85;
+  color: #3d3830;
+  padding: 60px 20px 100px;
+}
+.post {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* --- COPY EVERYTHING BELOW THIS LINE INTO SUBSTACK --- */
+
+.kicker {
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #9a7c4a;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 16px;
+}
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.1;
+  color: #16130e;
+  margin-bottom: 24px;
+}
+h1 em { font-style: italic; color: #9a7c4a; }
+
+.byline {
+  font-size: 12px;
+  color: #b0a89e;
+  border-bottom: 1px solid #e4ddd0;
+  padding-bottom: 28px;
+  margin-bottom: 40px;
+}
+
+p {
+  margin-bottom: 1.5em;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #16130e;
+  margin: 2.4em 0 .6em;
+  letter-spacing: -.01em;
+}
+
+.pull-quote {
+  border-left: 2px solid #c4a872;
+  padding: 6px 0 6px 24px;
+  margin: 2em 0;
+}
+.pull-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.5;
+  color: #16130e;
+  margin: 0;
+}
+
+.callout {
+  background: #f0ebe0;
+  border: 1px solid #e4ddd0;
+  border-radius: 4px;
+  padding: 18px 22px;
+  margin: 2em 0;
+  font-size: 15px;
+}
+.callout cite {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #b0a89e;
+  font-style: normal;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* QUIZ BLOCK */
+.quiz-block {
+  background: #fff;
+  border: 1px solid #e4ddd0;
+  border-radius: 8px;
+  padding: 28px 30px;
+  margin: 2.8em 0;
+  position: relative;
+}
+.quiz-label {
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #9a7c4a;
+  font-weight: 500;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.quiz-label::before {
+  content: '◎';
+  font-size: 14px;
+}
+.quiz-block h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #16130e;
+  line-height: 1.45;
+  margin-bottom: 20px;
+}
+.quiz-question {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 13px;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: background .15s, border-color .15s;
+}
+.quiz-question:hover {
+  background: #faf7f2;
+  border-color: #e4ddd0;
+}
+.quiz-question input[type="radio"] {
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: #9a7c4a;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.quiz-question span {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3d3830;
+}
+.quiz-question span strong {
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+  color: #16130e;
+  margin-bottom: 2px;
+}
+
+.quiz-divider {
+  border: none;
+  border-top: 1px solid #e4ddd0;
+  margin: 20px 0;
+}
+
+.score-btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 11px 26px;
+  background: #16130e;
+  color: #f9f6f0;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .2s;
+}
+.score-btn:hover { background: #2d2a24; }
+
+.score-result {
+  display: none;
+  margin-top: 20px;
+  padding: 20px 22px;
+  border-radius: 6px;
+  border-left: 3px solid #9a7c4a;
+  background: #faf7f2;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #3d3830;
+}
+.score-result.show { display: block; }
+.score-result strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #9a7c4a;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* MOVES LIST */
+.moves-list {
+  list-style: none;
+  margin: 1.5em 0 2em;
+  counter-reset: m;
+}
+.moves-list li {
+  counter-increment: m;
+  display: flex;
+  gap: 20px;
+  margin-bottom: 1.8em;
+}
+.moves-list li::before {
+  content: counter(m);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: #c4a872;
+  line-height: 1.1;
+  flex-shrink: 0;
+  width: 30px;
+}
+.moves-list li strong {
+  display: block;
+  font-weight: 500;
+  font-size: 16px;
+  margin-bottom: 4px;
+  color: #16130e;
+}
+.moves-list li span {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* FINAL SCORE SECTION */
+.final-score-section {
+  background: #16130e;
+  color: #f0ebe0;
+  border-radius: 8px;
+  padding: 36px 40px;
+  margin: 3.5em 0 2em;
+}
+.final-score-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 300;
+  color: #fff;
+  margin: 0 0 6px;
+}
+.final-score-section p {
+  font-size: 14px;
+  color: #7a7268;
+  margin-bottom: 22px;
+}
+.score-tally {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.tally-box {
+  background: rgba(255,255,255,.06);
+  border-radius: 6px;
+  padding: 14px;
+  text-align: center;
+}
+.tally-label {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #7a7268;
+  margin-bottom: 8px;
+}
+.tally-input {
+  width: 100%;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 4px;
+  padding: 8px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 300;
+  color: #c4a872;
+  text-align: center;
+  outline: none;
+}
+.tally-input:focus { border-color: #9a7c4a; }
+.calc-btn {
+  background: #9a7c4a;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 28px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .2s;
+}
+.calc-btn:hover { background: #7d6338; }
+.profile-result {
+  display: none;
+  margin-top: 20px;
+  padding: 20px 22px;
+  background: rgba(154,124,74,.12);
+  border-left: 2px solid #9a7c4a;
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+  color: #c8bfb0;
+  line-height: 1.8;
+}
+.profile-result.show { display: block; }
+.profile-result strong { color: #c4a872; }
+
+.closing-q {
+  margin: 3em 0 1em;
+}
+.closing-q p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.55;
+  color: #16130e;
+  margin-bottom: 8px;
+}
+.closing-q small {
+  font-size: 13px;
+  color: #b0a89e;
+}
+
+.footer-note {
+  border-top: 1px solid #e4ddd0;
+  margin-top: 3em;
+  padding-top: 2em;
+  font-size: 13px;
+  color: #b0a89e;
+  font-style: italic;
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+<div class="post">
+
+<span class="kicker">On Leadership · Self-Assessment Edition</span>
+
+<h1>The Quiet Leaders Aren't the Ones Who Need to <em>Change</em></h1>
+
+<p class="byline">6 min read &nbsp;·&nbsp; 3 self-assessments &nbsp;·&nbsp; Your score at the end</p>
+
+<p>Warning: what you're about to read started as a thought. Then that thought had a thought. Then that thought questioned itself, cross-referenced three mental frameworks, looped back to a conversation from two weeks ago, and somehow — somewhere between 11pm and the bottom of a cold cup of coffee — turned into this.</p>
+
+<p>That's just how my brain works.</p>
+
+<p>I overthink. Not in the anxious, spiral-into-paralysis way — but in the <em>I cannot let a thing rest until I've turned it completely inside out</em> way. I dissect feedback. I replay conversations. I ask "but why, really?" more times than is probably socially acceptable.</p>
+
+<p>And most of the time? People around me don't see any of it. They see the calm. The structure. The clear communication. What they don't see is the entire internal symposium that produced it.</p>
+
+<p>A few weeks ago I sat with feedback from colleagues I trust. One word kept surfacing: <em>empathetic.</em> And instead of nodding and moving on like a normal person, I did what I always do — I pulled on that thread until I'd unravelled something worth saying.</p>
+
+<div class="pull-quote">
+  <p>If people see my empathy first — do they see my edge at all?</p>
+</div>
+
+<h2>The Tension No One Talks About</h2>
+
+<p>Here's what they don't teach you in leadership frameworks: your greatest strength and your biggest liability are often the same thing.</p>
+
+<p>Empathy, when it stands alone, can be misread. People who haven't seen you in high-stakes moments may wonder — will she push when it counts? Will she make the hard call? Can she hold the line when a program is falling apart?</p>
+
+<p>That misread is dangerous. Not because empathy is wrong, but because unexpressed strength looks like absence of strength.</p>
+
+<div class="callout">
+  "The most important thing in communication is hearing what isn't said." As leaders, we must become fluent in both — what people say about us, and what they silently assume.
+  <cite>— Peter Drucker</cite>
+</div>
+
+<p>So I started asking a more precise question: how do I make my full leadership profile visible — not just the warmth, but the will?</p>
+
+<!-- QUIZ 1 -->
+<div class="quiz-block" id="quiz1">
+  <div class="quiz-label">Assessment 1 of 3 — Empathy vs. Edge</div>
+  <h3>Think of a moment you held back a direct opinion or a hard call. Which of these best describes what happened?</h3>
+
+  <label class="quiz-question"><input type="radio" name="q1" value="a"><span><strong>I stayed silent to protect the relationship</strong> — I had a view, but the risk of conflict felt too high.</span></label>
+  <label class="quiz-question"><input type="radio" name="q1" value="b"><span><strong>I softened my message until the point was lost</strong> — I said something, but it landed as a suggestion, not a position.</span></label>
+  <label class="quiz-question"><input type="radio" name="q1" value="c"><span><strong>I pushed, but felt guilty about it</strong> — I made the call but spent days second-guessing whether I was too direct.</span></label>
+  <label class="quiz-question"><input type="radio" name="q1" value="d"><span><strong>I was direct and it landed well</strong> — I held my position, the relationship survived, and the outcome was better for it.</span></label>
+
+  <hr class="quiz-divider">
+  <p style="font-size:14px;color:#7a7268;margin-bottom:12px;">How often do you make space for your own opinion in group settings?</p>
+  <label class="quiz-question"><input type="radio" name="q1b" value="1"><span>Rarely — I default to listening and only speak when asked.</span></label>
+  <label class="quiz-question"><input type="radio" name="q1b" value="2"><span>Sometimes — I contribute, but usually after others have gone first.</span></label>
+  <label class="quiz-question"><input type="radio" name="q1b" value="3"><span>Often — I share my view early, especially when I have relevant context.</span></label>
+
+  <button class="score-btn" onclick="showResult('r1')">See what this reveals →</button>
+
+  <div class="score-result" id="r1">
+    <strong>What this pattern signals</strong>
+    If you answered A or B to the first question, your empathy is doing overtime — protecting everyone except your own credibility. The people around you aren't just looking for warmth; they're looking for your judgment. Withholding it, even kindly, leaves a gap that others will fill.<br><br>
+    If you answered C: you have the assertiveness — but you're taxing yourself to use it. That guilt is worth examining. Directness in service of a better outcome isn't aggression. It's leadership.<br><br>
+    If you answered D — and you answer "often" to the second: your empathy and edge are already working together. Your next frontier is making sure the <em>right people</em> are in the room to see it.
+    <br><br><em>Score yourself 1–3 on this dimension and note it for your profile at the end.</em>
+  </div>
+</div>
+
+<h2>The Pairing That Changes Everything</h2>
+
+<p>Empathy didn't need to be tamed. It needed a counterpart.</p>
+
+<p>Mine is straightforwardness. I don't sugarcoat. I push for clarity, structure, and transparency — sometimes relentlessly. Where empathy helps me understand a situation, straightforwardness compels me to move it forward.</p>
+
+<p>Together, they produce something I've come to call <strong>diplomatic assertiveness</strong> — the ability to drive outcomes in complex, politically charged environments without bulldozing the humans inside them.</p>
+
+<p>This isn't a soft balance. It's a strategic one. When you deeply understand what motivates someone, what's blocking them, and what they're afraid to say out loud — and then you act with clarity and decisiveness anyway — that's not just good leadership. That's influence at its most sophisticated level.</p>
+
+<h2>When Introversion Hides Your Impact</h2>
+
+<p>I'm an introvert. And I mean that fully. Not the "I just need a little alone time after parties" kind. I mean — if given the chance, I could spend an entire week completely by myself and feel nothing but peace. No awkwardness. No loneliness. Just me, my thoughts, and whatever problem I've decided to pull apart that week.</p>
+
+<p>Because introversion doesn't mean I struggle with communication. In fact, it often means I communicate with <em>more</em> intention. I think deeply before I speak. I listen for what isn't being said. I structure information in ways that create clarity rather than noise. Those aren't weaknesses — they're precision instruments.</p>
+
+<p>But introversion does carry a real cost: it makes self-promotion feel deeply unnatural.</p>
+
+<p>Recently, I spent meaningful time independently building an end-to-end set of AI-driven workflows designed to reduce the operational load for program managers. I built it with genuine excitement and real belief in what it could unlock for teams. And then, when it came time to share it — I hesitated. Not because I doubted the work. But because visibility feels harder than creation.</p>
+
+<div class="pull-quote">
+  <p>Sometimes the real challenge isn't the work. It's the discomfort of making the work seen.</p>
+</div>
+
+<p>For introverts, this can quietly become a career limiter. Not because the value isn't there — but because the signal never reaches the people who need to see it. This is where a mindset reframe becomes essential: self-promotion isn't about ego. It's about service.</p>
+
+<!-- QUIZ 2 -->
+<div class="quiz-block" id="quiz2">
+  <div class="quiz-label">Assessment 2 of 3 — Introversion vs. Visibility</div>
+  <h3>Think of something you built, solved, or contributed recently that the right people don't know about. What stopped you from sharing it?</h3>
+
+  <label class="quiz-question"><input type="radio" name="q2" value="a"><span><strong>It felt like bragging</strong> — sharing my own work makes me deeply uncomfortable, even when I know it's good.</span></label>
+  <label class="quiz-question"><input type="radio" name="q2" value="b"><span><strong>I wasn't sure it was good enough</strong> — I kept wanting to improve it before it was "ready to share."</span></label>
+  <label class="quiz-question"><input type="radio" name="q2" value="c"><span><strong>I didn't know how or where to share it</strong> — the work existed, but the path to visibility wasn't clear.</span></label>
+  <label class="quiz-question"><input type="radio" name="q2" value="d"><span><strong>I did share it</strong> — and it reached the people who needed it.</span></label>
+
+  <hr class="quiz-divider">
+  <p style="font-size:14px;color:#7a7268;margin-bottom:12px;">In the last 30 days, how many times have you proactively shared your work or perspective with someone senior to you?</p>
+  <label class="quiz-question"><input type="radio" name="q2b" value="1"><span>Zero — I wait to be asked.</span></label>
+  <label class="quiz-question"><input type="radio" name="q2b" value="2"><span>Once or twice — when the moment felt obvious.</span></label>
+  <label class="quiz-question"><input type="radio" name="q2b" value="3"><span>Three or more times — I treat visibility as a deliberate habit.</span></label>
+
+  <button class="score-btn" onclick="showResult('r2')">See what this reveals →</button>
+
+  <div class="score-result" id="r2">
+    <strong>What this pattern signals</strong>
+    Answers A and B share the same root: a belief that the work must earn its visibility before you're allowed to share it. That belief is a trap. Most of the work that shapes careers isn't discovered — it's shown. The people who get credit aren't necessarily producing more; they're narrating more.<br><br>
+    Answer C is the most fixable. You need a system, not a personality transplant: one stakeholder, one update, once a week. That's it.<br><br>
+    If you answered D and score 3 on the second question, you've already solved the hardest part. Now the question is quality and targeting — are you sharing with the right people, not just the available ones?
+    <br><br><em>Score yourself 1–3 on this dimension and note it for your profile at the end.</em>
+  </div>
+</div>
+
+<h2>Why Trust Is the Real Multiplier</h2>
+
+<p>Empathy without trust is just good intentions. Assertiveness without empathy is just noise. And introversion — left unaddressed — doesn't stay quiet brilliance forever. It becomes invisible impact. Work that existed, mattered, and was never found.</p>
+
+<p>Trust is the thread that runs through all of it. Real, earned, consistent trust is what makes your empathy land as leadership instead of softness. It's what makes your assertiveness feel like guidance instead of pressure. And it's what gives your introversion permission to finally surface — because when people trust you, they go looking for your work. You don't have to shout. You just have to let them in.</p>
+
+<p>Trust has to be built deliberately. It doesn't come from being liked. It comes from being reliable, transparent, and consistent — especially when things are hard.</p>
+
+<!-- QUIZ 3 -->
+<div class="quiz-block" id="quiz3">
+  <div class="quiz-label">Assessment 3 of 3 — Trust as Multiplier</div>
+  <h3>Who most trusts your judgment right now — and what did you actually do to earn it?</h3>
+
+  <label class="quiz-question"><input type="radio" name="q3" value="a"><span><strong>I can name specific people</strong> — and I know exactly what I did to build that trust over time.</span></label>
+  <label class="quiz-question"><input type="radio" name="q3" value="b"><span><strong>I think I have trust with some people</strong> — but I'm not sure what specifically earned it.</span></label>
+  <label class="quiz-question"><input type="radio" name="q3" value="c"><span><strong>I'm not sure who trusts me</strong> — I do good work but I don't have a clear read on where I stand.</span></label>
+  <label class="quiz-question"><input type="radio" name="q3" value="d"><span><strong>There's a trust relationship I've damaged</strong> — and I haven't fully addressed it.</span></label>
+
+  <hr class="quiz-divider">
+  <p style="font-size:14px;color:#7a7268;margin-bottom:12px;">When something goes wrong in your program, what do you do first?</p>
+  <label class="quiz-question"><input type="radio" name="q3b" value="1"><span>I figure out a solution before telling anyone — I don't want to raise a problem without an answer.</span></label>
+  <label class="quiz-question"><input type="radio" name="q3b" value="2"><span>I tell the people who need to know, even without a full solution — transparency matters more than polish.</span></label>
+  <label class="quiz-question"><input type="radio" name="q3b" value="3"><span>I proactively communicate risk before it becomes a problem — I'd rather flag early than explain late.</span></label>
+
+  <button class="score-btn" onclick="showResult('r3')">See what this reveals →</button>
+
+  <div class="score-result" id="r3">
+    <strong>What this pattern signals</strong>
+    If you answered A: the ability to name <em>why</em> you have trust is more important than having it. Trust built unconsciously can erode just as quietly. Know your moves, so you can repeat them.<br><br>
+    Answers B and C: trust often has less to do with performance than with predictability. Do people know what to expect from you? Can they count on you to communicate early, follow through without being chased, and tell the truth even when it's uncomfortable?<br><br>
+    Answer D is the most important one in the room. Unaddressed broken trust doesn't quietly heal. It calcifies. One honest, specific conversation is worth months of good behaviour around it.<br><br>
+    On the second question: if you answered 1, you're protecting your reputation at the cost of others' ability to plan. Trust is built when people see you choose transparency over optics — even when it's uncomfortable.
+    <br><br><em>Score yourself 1–3 on this dimension and note it for your profile at the end.</em>
+  </div>
+</div>
+
+<h2>Making It Visible: The Three Moves That Matter</h2>
+
+<p>Introspection is the starting point. But insight without action is just self-awareness. Here's what turns your values into a recognised leadership signal:</p>
+
+<ol class="moves-list">
+  <li><div>
+    <strong>Translate the invisible into outcomes.</strong>
+    <span>Empathy and introversion both tend to produce work that happens behind the scenes — the conversation that prevented an escalation, the dependency caught because someone trusted you, the framework built quietly on a weekend. Make that work legible. Frame it in terms of program health, team velocity, and risk mitigation.</span>
+  </div></li>
+  <li><div>
+    <strong>Lead with clarity, back it with care.</strong>
+    <span>Every decision you make is a signal. When you're explicit about priorities, direct about expectations, and confident in your direction — you're not abandoning empathy, you're proving it's grounded in something real. Clarity is a form of respect.</span>
+  </div></li>
+  <li><div>
+    <strong>Reframe visibility as service, then build it like a habit.</strong>
+    <span>Trust is earned over time, but visibility has to be chosen — repeatedly, intentionally, even when it feels uncomfortable. Sharing your work isn't saying <em>look at me</em>. It's saying <em>this might help you</em>.</span>
+  </div></li>
+</ol>
+
+<!-- FINAL SCORE -->
+<div class="final-score-section">
+  <h2>Your Leadership Profile</h2>
+  <p>Add up your scores from the three assessments above (each 1–3) and enter them below.</p>
+
+  <div class="score-tally">
+    <div class="tally-box">
+      <div class="tally-label">Empathy vs. Edge</div>
+      <input class="tally-input" id="s1" type="number" min="1" max="3" placeholder="–">
+    </div>
+    <div class="tally-box">
+      <div class="tally-label">Introversion vs. Visibility</div>
+      <input class="tally-input" id="s2" type="number" min="1" max="3" placeholder="–">
+    </div>
+    <div class="tally-box">
+      <div class="tally-label">Trust as Multiplier</div>
+      <input class="tally-input" id="s3" type="number" min="1" max="3" placeholder="–">
+    </div>
+  </div>
+
+  <button class="calc-btn" onclick="calcProfile()">Reveal my profile →</button>
+
+  <div class="profile-result" id="profile-result"></div>
+</div>
+
+<div class="closing-q">
+  <p>What does your leadership profile actually say about you — versus what you intend it to say?</p>
+  <small>The gap between those two things is where your growth lives.</small>
+</div>
+
+<div class="footer-note">
+  <p>What tension in your own leadership style haven't you fully unpacked yet?<br>
+  Drop it in the comments — my overthinking brain will absolutely get to work on it.</p>
+</div>
+
+</div><!-- end .post -->
+
+<script>
+function showResult(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.classList.add('show');
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function calcProfile() {
+  const s1 = parseInt(document.getElementById('s1').value) || 0;
+  const s2 = parseInt(document.getElementById('s2').value) || 0;
+  const s3 = parseInt(document.getElementById('s3').value) || 0;
+
+  if (!s1 || !s2 || !s3) {
+    alert('Please enter a score (1–3) for each dimension first.');
+    return;
+  }
+
+  const total = s1 + s2 + s3;
+  const result = document.getElementById('profile-result');
+
+  const strongest = ['Empathy vs. Edge', 'Introversion vs. Visibility', 'Trust as Multiplier'][[s1,s2,s3].indexOf(Math.max(s1,s2,s3))];
+  const weakest   = ['Empathy vs. Edge', 'Introversion vs. Visibility', 'Trust as Multiplier'][[s1,s2,s3].indexOf(Math.min(s1,s2,s3))];
+
+  let profile = '';
+
+  if (total >= 8) {
+    profile = `<strong>The Visible Edge (${total}/9)</strong>
+    Your leadership identity is well-developed and increasingly visible. You're operating with intention across all three dimensions — balancing care with conviction, finding ways to make your work seen, and investing in trust deliberately.
+    <br><br>Your strongest dimension right now is <em>${strongest}</em>. Your growth edge is <em>${weakest}</em> — even a small, consistent improvement here will amplify everything else. At this stage, the question isn't whether you're good. It's whether the right people know it — and in the right context.`;
+  } else if (total >= 5) {
+    profile = `<strong>The Developing Signal (${total}/9)</strong>
+    You have a solid foundation. Some dimensions are working well; others are still finding their shape. This is the most common profile for high-performing introverts — the capability is there, but the signal isn't always reaching the people who need to see it.
+    <br><br>Your clearest strength is <em>${strongest}</em>. Your most important focus right now is <em>${weakest}</em> — one specific, intentional habit change in this area will have an outsized effect on how your leadership is perceived.`;
+  } else {
+    profile = `<strong>The Quiet Builder (${total}/9)</strong>
+    You're in an active period of growth — which means you're paying attention, which puts you ahead of most. The foundations are being laid, even if they're not yet visible to others.
+    <br><br>Your strongest area is <em>${strongest}</em> — lean into it, and start there. The most important thing right now isn't to fix everything at once. It's to make one dimension more visible, more deliberate, and more consistent. <em>${weakest}</em> is where to start.`;
+  }
+
+  result.innerHTML = profile;
+  result.classList.add('show');
+  result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
